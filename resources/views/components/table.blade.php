@@ -34,7 +34,7 @@ use Illuminate\Support\Facades\Crypt;
     $filter = [];
     $filter_values = [];
     
-    $search = $model::filter([
+    [$search, $sort_fields] = $model::filter([
         "query" => $query,
         "advanced_search" => $advanced,
         "modelfilter" => $modelfilter,
@@ -179,8 +179,8 @@ use Illuminate\Support\Facades\Crypt;
                                                     @php
                                                         $icons = ["asc" => "fa-sort-up", "desc" => "fa-sort-down"];
                                                     @endphp
-                                                    <i class="fa-solid {{$icons[$sort[$key] ?? ""] ?? "fa-sort"}} fa-fw"></i>
-                                                    <input type="hidden" name="sort[{{$key}}]" value="{{$sort[$key] ?? ""}}">
+                                                    <i class="fa-solid {{$icons[$sort_fields[$key] ?? ""] ?? "fa-sort"}} fa-fw"></i>
+                                                    <input type="hidden" name="sort[{{$key}}]" value="{{$sort_fields[$key] ?? ""}}">
                                                 @endif
                                                 {{$field["custom-label"] ?? Str::ucfirst(__("validation.attributes.".$key))}}
                                             </th>

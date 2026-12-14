@@ -111,6 +111,9 @@ trait SearchModel
             $search = $search->whereRaw("(".implode(" OR ", $filter).")", $filter_values);
         }
         
-        return $search;
+        return [
+            $search,
+            !empty($filters["sort"] ?? []) ? $filters["sort"] : $sort_fields
+        ];
     }
 }
